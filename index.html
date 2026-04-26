@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Référentiel des 30 commandes PowerShell essentielles pour la formation TSSR 2026 — Windows 10/11 natif, sans prérequis." />
+  <meta name="keywords" content="PowerShell, TSSR, 2026, commandes essentielles, référentiel, Windows 10, Windows 11, formation, technicien support, IT, informatique" />
+  <meta name="language" content="fr" />
+  <meta name="copyright" content="2026 Jean-Claude Lugo" />
+  <meta name="author" content="Jean-Claude Lugo" />
+  <meta name="publisher" content="Jean-Claude Lugo" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="PowerShell TSSR 2026 — Référentiel des 30 commandes essentielles" />
+  
+
+  <!-- Bootstrap 5.3.0 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon-400x400.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <title>PowerShell TSSR 2026 — Référentiel des 30 commandes essentielles</title>
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — MODE CLAIR
+    ═══════════════════════════════════════════════════════════ */
+    :root,
+    [data-theme="light"] {
+      --bg-page:        #f0f4f8;
+      --bg-card:        #ffffff;
+      --bg-header:      #0f172a;
+      --bg-th:          #1e3a5f;
+      --bg-tr-odd:      #ffffff;
+      --bg-tr-even:     #e8f0fa;
+      --bg-badge:       #1e3a5f;
+      --bg-search:      #ffffff;
+      --bg-footer:      #0f172a;
+      --bg-cmd:         #0f172a;
+      --bg-highlight:   #fef08a;
+
+      --text-page:      #0d1b2e;
+      --text-header:    #f0f7ff;
+      --text-th:        #f0f7ff;
+      --text-td:        #0d1b2e;
+      --text-cmd:       #7dd3fc;
+      --text-badge:     #f0f7ff;
+      --text-search:    #0d1b2e;
+      --text-footer:    #c8ddf5;
+      --text-muted:     #2d4a6b;
+      --text-title:     #f0f7ff;
+      --text-subtitle:  #93c5fd;
+      --text-highlight: #0d1b2e;
+
+      --accent:         #2563eb;
+      --accent-light:   #60a5fa;
+      --accent-hover:   #1d4ed8;
+      --border-color:   #b6c8e0;
+      --border-table:   #94afc7;
+
+      --shadow-card:    0 4px 24px rgba(15,23,42,0.10);
+      --shadow-btn:     0 2px 8px rgba(37,99,235,0.25);
+      --radius-card:    1rem;
+      --radius-badge:   0.5rem;
+
+      --toggle-bg:      #1e3a5f;
+      --toggle-icon-color: #f0f7ff;
+      --focus-outline:  #1d4ed8;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — MODE SOMBRE
+    ═══════════════════════════════════════════════════════════ */
+    [data-theme="dark"] {
+      --bg-page:        #080f1c;
+      --bg-card:        #0f1e30;
+      --bg-header:      #020810;
+      --bg-th:          #0a1628;
+      --bg-tr-odd:      #0f1e30;
+      --bg-tr-even:     #162438;
+      --bg-badge:       #1e40af;
+      --bg-search:      #0f1e30;
+      --bg-footer:      #020810;
+      --bg-cmd:         #020810;
+      --bg-highlight:   #713f12;
+
+      --text-page:      #e2eeff;
+      --text-header:    #e2eeff;
+      --text-th:        #e2eeff;
+      --text-td:        #d6e8ff;
+      --text-cmd:       #7dd3fc;
+      --text-badge:     #e2eeff;
+      --text-search:    #e2eeff;
+      --text-footer:    #93b8d4;
+      --text-muted:     #93b8d4;
+      --text-title:     #e2eeff;
+      --text-subtitle:  #93c5fd;
+      --text-highlight: #fef9c3;
+
+      --accent:         #3b82f6;
+      --accent-light:   #93c5fd;
+      --accent-hover:   #60a5fa;
+      --border-color:   #1e3a5f;
+      --border-table:   #1e3a5f;
+
+      --shadow-card:    0 4px 32px rgba(0,0,0,0.50);
+      --shadow-btn:     0 2px 12px rgba(59,130,246,0.30);
+
+      --toggle-bg:      #1e40af;
+      --toggle-icon-color: #e2eeff;
+      --focus-outline:  #60a5fa;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BASE
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      background-color: var(--bg-page);
+      color: var(--text-page);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+    }
+
+    /* Skip link — accessibilité clavier */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 1rem;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 0 0 0.5rem 0.5rem;
+      z-index: 9999;
+      transition: top 0.2s;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0; outline: 3px solid #ffffff; }
+
+    /* Focus ring universel */
+    :focus-visible {
+      outline: 3px solid var(--focus-outline);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════════════════════ */
+    .site-header {
+      background: var(--bg-header);
+      padding: 2.5rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grille décorative en arrière-plan */
+    .site-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .site-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563eb, #7dd3fc, #2563eb);
+    }
+
+    .header-inner { position: relative; z-index: 1; }
+
+    .header-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--text-subtitle);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header-eyebrow .prompt {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .header-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-title);
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .header-title span {
+      color: var(--accent-light);
+    }
+
+    .header-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    [data-theme="dark"] .header-subtitle { color: var(--text-footer); }
+
+    /* Badges méta */
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(37,99,235,0.22);
+      border: 1px solid rgba(96,165,250,0.35);
+      color: #93c5fd;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.28rem 0.85rem;
+      border-radius: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Bouton mode clair/sombre */
+    .theme-toggle {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.4rem;
+      z-index: 10;
+      background: var(--toggle-bg);
+      border: 2px solid rgba(255,255,255,0.18);
+      color: var(--toggle-icon-color);
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.2s, border-color 0.3s;
+      box-shadow: var(--shadow-btn);
+    }
+    .theme-toggle:hover { transform: scale(1.12); }
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--focus-outline);
+      outline-offset: 3px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BARRE UTILITAIRES (compteur + recherche)
+    ═══════════════════════════════════════════════════════════ */
+    .toolbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s;
+    }
+
+    .toolbar-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    [data-theme="dark"] .toolbar-count { color: var(--text-footer); }
+
+    .toolbar-count strong {
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.6rem;
+      font-size: 1.1rem;
+      background: var(--bg-search);
+      color: var(--text-search);
+      border: 2px solid var(--border-color);
+      border-radius: 0.6rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #searchInput::placeholder { color: var(--text-muted); opacity: 0.85; }
+    #searchInput:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.20);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ZONE PRINCIPALE
+    ═══════════════════════════════════════════════════════════ */
+    .main-content {
+      padding: 2rem 1rem 3rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CARTE TABLEAU
+    ═══════════════════════════════════════════════════════════ */
+    .table-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    /* ─── TABLE ─── */
+    .ps-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.1rem;
+    }
+
+    .ps-table thead {
+      background: var(--bg-th);
+      color: var(--text-th);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .ps-table thead th {
+      padding: 1rem 1.2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: left;
+      border-bottom: 2px solid var(--accent);
+      color: var(--text-th);
+      white-space: nowrap;
+    }
+
+    .ps-table thead th .col-icon {
+      margin-right: 0.45rem;
+      color: var(--accent-light);
+    }
+
+    /* ─── LIGNES ─── */
+    .ps-table tbody tr {
+      border-bottom: 1px solid var(--border-table);
+      transition: background 0.18s;
+    }
+
+    .ps-table tbody tr:nth-child(odd)  { background: var(--bg-tr-odd); }
+    .ps-table tbody tr:nth-child(even) { background: var(--bg-tr-even); }
+
+    .ps-table tbody tr:hover {
+      background: rgba(37,99,235,0.09);
+    }
+
+    .ps-table tbody tr.hidden-row { display: none; }
+
+    .ps-table tbody td {
+      padding: 1rem 1.2rem;
+      vertical-align: top;
+      color: var(--text-td);
+      line-height: 1.65;
+      font-size: 1.1rem;
+    }
+
+    /* ─── N° ligne ─── */
+    .row-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      background: var(--bg-badge);
+      color: var(--text-badge);
+      border-radius: 50%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-right: 0.5rem;
+    }
+
+    /* ─── Commande ─── */
+    .cmd-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .cmd-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-cmd);
+  background: var(--bg-cmd);
+  padding: 0.28rem 0.75rem;
+  border-radius: 0.4rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  border: 1px solid rgba(125,211,252,0.22);
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+.ps-table {
+  table-layout: fixed;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ps-table colgroup col:nth-child(1) { width: 28%; }
+.ps-table colgroup col:nth-child(2) { width: 36%; }
+.ps-table colgroup col:nth-child(3) { width: 36%; }
+
+    /* Copier commande */
+    .btn-copy {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 0.35rem;
+      padding: 0.2rem 0.45rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      line-height: 1;
+    }
+    .btn-copy:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-copy.copied {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    /* ─── Explication ─── */
+    .td-expl {
+      color: var(--text-td);
+    }
+
+    /* ─── Cas concret ─── */
+    .td-case {
+      color: var(--text-td);
+    }
+    .case-tag {
+      display: inline-block;
+      background: rgba(37,99,235,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(37,99,235,0.30);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    [data-theme="dark"] .case-tag {
+      background: rgba(96,165,250,0.12);
+      color: var(--accent-light);
+      border-color: rgba(96,165,250,0.30);
+    }
+
+    /* ─── Aucun résultat ─── */
+    .no-results {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      display: none;
+    }
+    .no-results i { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+    /* ─── Surbrillance recherche ─── */
+    mark {
+      background: var(--bg-highlight);
+      color: var(--text-highlight);
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    .site-footer {
+      background: var(--bg-footer);
+      color: var(--text-footer);
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      font-size: 1.1rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    .site-footer a {
+      color: var(--accent-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE TABLE
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 767.98px) {
+      .ps-table thead { display: none; }
+
+      .ps-table tbody tr {
+        display: block;
+        margin-bottom: 1.2rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-table);
+        overflow: hidden;
+      }
+
+      .ps-table tbody td {
+        display: block;
+        padding: 0.8rem 1rem;
+      }
+
+      .ps-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--accent-light);
+        margin-bottom: 0.4rem;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       UTILITAIRES
+    ═══════════════════════════════════════════════════════════ */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Transition globale couleurs */
+    .site-header, .toolbar, .table-card, .ps-table thead,
+    .ps-table tbody tr, .ps-table tbody td, .cmd-code,
+    .site-footer, #searchInput, .btn-copy {
+      transition: background-color 0.3s ease, color 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+   BARRE DE DÉFILEMENT PERSONNALISÉE
+═══════════════════════════════════════════════════════════ */
+
+/* ── Firefox ── */
+html {
+  scrollbar-color: var(--accent) var(--bg-header);
+  scrollbar-width: thin;
+}
+
+/* ── Chromium / Edge / Safari ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-header);
+  border-left: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+  border: 2px solid var(--bg-header);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-header);
+}
+
+/* ── Scrollbar du tableau responsive ── */
+.table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: var(--bg-card);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+  border: 2px solid var(--bg-card);
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION AJOUT DE COMMANDE
+═══════════════════════════════════════════════════════════ */
+.add-section {
+  padding: 2rem 1rem 0;
+}
+
+.add-card {
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-card);
+  padding: 1.8rem 2rem;
+  box-shadow: var(--shadow-card);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.add-card h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-page);
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.add-card h2 i { color: var(--accent); }
+
+.add-fields {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .add-fields { grid-template-columns: 1fr; }
+}
+
+.add-field label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-page);
+  margin-bottom: 0.4rem;
+}
+
+.add-field input,
+.add-field textarea {
+  width: 100%;
+  font-size: 1.1rem;
+  font-family: inherit;
+  background: var(--bg-search);
+  color: var(--text-search);
+  border: 2px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  resize: vertical;
+  line-height: 1.65;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.3s, color 0.3s;
+}
+.add-field input:focus,
+.add-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.20);
+  outline: none;
+}
+.add-field input.field-error,
+.add-field textarea.field-error {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.18);
+}
+#inputCmd {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.add-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.add-error {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #b91c1c;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(220,38,38,0.10);
+  border: 1px solid rgba(220,38,38,0.40);
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+}
+[data-theme="dark"] .add-error {
+  color: #fca5a5;
+  background: rgba(220,38,38,0.16);
+  border-color: rgba(252,165,165,0.45);
+}
+
+.btn-add {
+  background: #1e40af;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.6rem;
+  padding: 0.7rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-btn);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-add:hover  { background: #1e3a8a; transform: translateY(-1px); }
+.btn-add:active { transform: translateY(0); }
+
+/* ─── Boutons modifier / valider / supprimer ─── */
+.row-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+.btn-edit-row,
+.btn-save-row,
+.btn-delete-row {
+  border-radius: 0.4rem;
+  padding: 0.32rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.btn-edit-row {
+  background: rgba(37,99,235,0.12);
+  color: #1d4ed8;
+  border: 1px solid rgba(37,99,235,0.40);
+}
+[data-theme="dark"] .btn-edit-row {
+  color: var(--accent-light);
+  background: rgba(96,165,250,0.12);
+  border-color: rgba(96,165,250,0.35);
+}
+.btn-edit-row:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+.btn-save-row {
+  background: rgba(22,163,74,0.12);
+  color: #15803d;
+  border: 1px solid rgba(22,163,74,0.40);
+}
+[data-theme="dark"] .btn-save-row {
+  color: #4ade80;
+  background: rgba(74,222,128,0.10);
+  border-color: rgba(74,222,128,0.35);
+}
+.btn-save-row:hover { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+
+.btn-delete-row {
+  background: rgba(220,38,38,0.10);
+  color: #b91c1c;
+  border: 1px solid rgba(220,38,38,0.35);
+}
+[data-theme="dark"] .btn-delete-row {
+  color: #fca5a5;
+  background: rgba(220,38,38,0.12);
+  border-color: rgba(252,165,165,0.35);
+}
+.btn-delete-row:hover { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+
+/* ─── Input inline édition ─── */
+.td-edit-input {
+  width: 100%;
+  font-size: 1.1rem;
+  font-family: inherit;
+  background: var(--bg-search);
+  color: var(--text-search);
+  border: 2px solid var(--accent);
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  resize: vertical;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.18);
+  transition: background 0.3s, color 0.3s;
+}
+.td-edit-input:focus {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* ─── Badge "Perso" ─── */
+.badge-perso {
+  display: inline-block;
+  background: rgba(37,99,235,0.14);
+  color: #1d4ed8;
+  border: 1px solid rgba(37,99,235,0.35);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.1rem 0.55rem;
+  border-radius: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  margin-left: 0.45rem;
+  vertical-align: middle;
+}
+[data-theme="dark"] .badge-perso {
+  background: rgba(96,165,250,0.14);
+  color: var(--accent-light);
+  border-color: rgba(96,165,250,0.35);
+}
+
+/* ─── Accentuation visuelle ligne utilisateur ─── */
+tr.user-row > td:first-child {
+  border-left: 4px solid var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MODAL CONFIRMATION SUPPRESSION
+═══════════════════════════════════════════════════════════ */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(5px);
+  animation: fadeOverlay 0.2s ease;
+}
+.confirm-overlay[hidden] { display: none !important; }
+
+@keyframes fadeOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.confirm-box {
+  background: var(--bg-card);
+  border: 2px solid #dc2626;
+  border-radius: 1rem;
+  padding: 2.2rem 2.4rem 2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.60);
+  text-align: center;
+  animation: slideBox 0.22s ease;
+}
+
+@keyframes slideBox {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.confirm-icon {
+  font-size: 3rem;
+  color: #dc2626;
+  line-height: 1;
+  margin-bottom: 0.7rem;
+}
+[data-theme="dark"] .confirm-icon { color: #fca5a5; }
+
+.confirm-box h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-page);
+  margin-bottom: 0.6rem;
+}
+
+.confirm-box p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+  line-height: 1.65;
+}
+[data-theme="dark"] .confirm-box p { color: var(--text-footer); }
+
+.confirm-cmd-preview {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-cmd);
+  background: var(--bg-cmd);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  margin: 0 auto 1.5rem;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.confirm-btns {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-confirm-cancel {
+  background: var(--bg-tr-even);
+  color: var(--text-page);
+  border: 2px solid var(--border-color);
+  border-radius: 0.55rem;
+  padding: 0.65rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-confirm-cancel:hover { background: var(--border-color); }
+
+.btn-confirm-delete {
+  background: #dc2626;
+  color: #ffffff;
+  border: 2px solid #dc2626;
+  border-radius: 0.55rem;
+  padding: 0.65rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.40);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-confirm-delete:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BOUTON RETOUR HAUT DE PAGE — ASCENSEUR PREMIUM
+═══════════════════════════════════════════════════════════ */
+#backToTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 8000;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--bg-card);
+  color: var(--accent);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.35),
+              0 0 0 0 rgba(37,99,235,0.00);
+
+  /* Caché par défaut */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.85);
+  transition:
+    opacity        0.35s ease,
+    transform      0.35s cubic-bezier(0.34,1.56,0.64,1),
+    background     0.25s ease,
+    color          0.25s ease,
+    border-color   0.25s ease,
+    box-shadow     0.25s ease;
+}
+
+/* Visible dès 300px de scroll */
+#backToTop.btt-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Survol */
+#backToTop:hover {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 28px rgba(37,99,235,0.50),
+              0 0 0 6px rgba(37,99,235,0.12);
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* Active — enfoncement */
+#backToTop:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 2px 10px rgba(37,99,235,0.30);
+}
+
+/* Focus clavier */
+#backToTop:focus-visible {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 4px;
+}
+
+/* ── Animation montée de la flèche (ascenseur) ── */
+#backToTop .btt-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+#backToTop:hover .btt-arrow {
+  animation: elevatorPulse 0.65s ease infinite alternate;
+}
+
+@keyframes elevatorPulse {
+  from { transform: translateY(0);    }
+  to   { transform: translateY(-4px); }
+}
+
+/* ── Anneau de progression circulaire ── */
+#backToTop svg.btt-ring {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  border-radius: 50%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+#backToTop svg.btt-ring circle {
+  fill: none;
+  stroke: var(--accent-light);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 0.25s linear;
+}
+
+/* ── Flash d'arrivée en haut ── */
+#backToTop.btt-arrived {
+  animation: arrivedFlash 0.55s ease forwards;
+}
+
+@keyframes arrivedFlash {
+  0%   { box-shadow: 0 0 0  0px rgba(96,165,250,0.00); }
+  40%  { box-shadow: 0 0 0 18px rgba(96,165,250,0.30); background: var(--accent); color: #fff; }
+  100% { box-shadow: 0 4px 20px rgba(37,99,235,0.35); }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── LIEN D'ÉVITEMENT ─── -->
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- ═══════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════ -->
+  <header class="site-header" role="banner" aria-label="En-tête de la page">
+
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Activer le mode sombre"
+      aria-pressed="false"
+      type="button"
+      title="Basculer le thème clair / sombre"
+    >
+      <i class="bi bi-moon-fill" aria-hidden="true"></i>
+    </button>
+
+    <div class="header-inner container-xl">
+      <p class="header-eyebrow" aria-hidden="true">
+        <span class="prompt">PS C:\TSSR&gt;</span>
+        Get-Reference -Edition 2026
+      </p>
+
+      <h1 class="header-title">
+        Référentiel <span>PowerShell</span><br>
+        pour la formation TSSR
+      </h1>
+
+      <p class="header-subtitle">
+        Les 30 commandes PowerShell les plus utilisées en conditions réelles,
+        fonctionnelles nativement sous Windows&nbsp;10/11 sans prérequis,
+        à l'usage des stagiaires préparant le Titre Professionnel TSSR 2026.
+      </p>
+
+      <div class="meta-badges" role="list" aria-label="Informations clés">
+        <span class="meta-badge" role="listitem">
+          <i class="bi bi-windows" aria-hidden="true"></i> Windows 10/11
+        </span>
+        <span class="meta-badge" role="listitem">
+          <i class="bi bi-terminal" aria-hidden="true"></i> PowerShell 5.1+
+        </span>
+        <span class="meta-badge" role="listitem">
+          <i class="bi bi-shield-check" aria-hidden="true"></i> Sans prérequis
+        </span>
+        <span class="meta-badge" role="listitem">
+          <i class="bi bi-mortarboard" aria-hidden="true"></i> TP TSSR 2026
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════
+       BARRE D'OUTILS
+  ═══════════════════════════════════════════════════ -->
+  <div class="toolbar" role="search" aria-label="Filtrer les commandes PowerShell">
+    <p class="toolbar-count" aria-live="polite" aria-atomic="true">
+      <strong id="visibleCount">30</strong>&nbsp;/ 30 commandes affichées
+    </p>
+
+    <div class="search-wrapper">
+      <i class="bi bi-search search-icon" aria-hidden="true"></i>
+      <label for="searchInput" class="visually-hidden">
+        Rechercher une commande PowerShell
+      </label>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Rechercher une commande…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Rechercher une commande PowerShell"
+        aria-controls="cmdTableBody"
+      />
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════
+       CONTENU PRINCIPAL
+  ═══════════════════════════════════════════════════ -->
+  <main id="main-content" class="main-content" role="main" aria-label="Tableau des commandes PowerShell">
+    <!-- ═══════════════════════════════════════════════════
+     SECTION AJOUT DE COMMANDE PERSONNALISÉE
+═══════════════════════════════════════════════════ -->
+<section class="add-section" role="region" aria-labelledby="add-section-title">
+  <div class="container-xl">
+    <div class="add-card">
+      <h2 id="add-section-title">
+        <i class="bi bi-plus-circle-fill" aria-hidden="true"></i>
+        Ajouter une commande personnalisée
+      </h2>
+      <form id="addRowForm" novalidate aria-label="Formulaire d'ajout d'une commande PowerShell">
+        <div class="add-fields">
+          <div class="add-field">
+            <label for="inputCmd">Commande PowerShell</label>
+            <input
+              type="text"
+              id="inputCmd"
+              placeholder="Ex : Get-Package"
+              autocomplete="off"
+              spellcheck="false"
+              required
+              aria-required="true"
+              aria-describedby="addError"
+            />
+          </div>
+          <div class="add-field">
+            <label for="inputExpl">Ce que fait la commande</label>
+            <textarea
+              id="inputExpl"
+              rows="3"
+              placeholder="Décrivez ce que fait cette commande…"
+              required
+              aria-required="true"
+              aria-describedby="addError"
+            ></textarea>
+          </div>
+          <div class="add-field">
+            <label for="inputCas">Cas concret en entreprise</label>
+            <textarea
+              id="inputCas"
+              rows="3"
+              placeholder="Décrivez un cas d'usage réel…"
+              required
+              aria-required="true"
+              aria-describedby="addError"
+            ></textarea>
+          </div>
+        </div>
+        <div class="add-actions">
+          <p class="add-error" id="addError" role="alert" aria-live="assertive" hidden>
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            Veuillez remplir les trois champs avant d'ajouter.
+          </p>
+          <button type="submit" class="btn-add" id="btnAddRow">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Ajouter au tableau
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     MODAL DE CONFIRMATION SUPPRESSION
+═══════════════════════════════════════════════════ -->
+<div
+  class="confirm-overlay"
+  id="confirmOverlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="confirmTitle"
+  aria-describedby="confirmDesc"
+  hidden
+>
+  <div class="confirm-box">
+    <div class="confirm-icon" aria-hidden="true">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+    </div>
+    <h3 id="confirmTitle">Supprimer cette commande ?</h3>
+    <p id="confirmDesc">
+      Cette action est irréversible. La commande sera définitivement retirée du tableau.
+    </p>
+    <div class="confirm-cmd-preview" id="confirmCmdPreview" aria-label="Commande à supprimer"></div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" id="btnConfirmCancel" type="button">
+        <i class="bi bi-x-lg" aria-hidden="true"></i> Annuler
+      </button>
+      <button class="btn-confirm-delete" id="btnConfirmDelete" type="button">
+        <i class="bi bi-trash3-fill" aria-hidden="true"></i> Supprimer définitivement
+      </button>
+    </div>
+  </div>
+</div>
+    <div class="container-xl">
+      <div class="table-card">
+        <div class="table-responsive" role="region" aria-label="Tableau des 30 commandes PowerShell essentielles TSSR" tabindex="0">
+          <table class="ps-table" id="psTable" aria-label="30 commandes PowerShell essentielles pour le TSSR 2026">
+            <thead>
+              <tr>
+                <th scope="col" id="col-cmd">
+                  <i class="bi bi-terminal col-icon" aria-hidden="true"></i>
+                  Commande PowerShell
+                </th>
+                <th scope="col" id="col-expl">
+                  <i class="bi bi-info-circle col-icon" aria-hidden="true"></i>
+                  Ce que fait la commande
+                </th>
+                <th scope="col" id="col-case">
+                  <i class="bi bi-briefcase col-icon" aria-hidden="true"></i>
+                  Cas concret en entreprise
+                </th>
+              </tr>
+            </thead>
+            <tbody id="cmdTableBody">
+
+              <!-- ── 1 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd" aria-label="Commande numéro 1">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">1</span>
+                    <div>
+                      <code class="cmd-code">Get-Process</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Process" aria-label="Copier la commande Get-Process" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Liste tous les processus en cours d'exécution sur le poste, avec leur PID, consommation CPU et mémoire.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Diagnostic</span>
+                  Un utilisateur signale un PC lent. Le technicien identifie le processus consommant le plus de RAM et décide de le terminer ou de le signaler.
+                </td>
+              </tr>
+
+              <!-- ── 2 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">2</span>
+                    <div>
+                      <code class="cmd-code">Stop-Process</code>
+                      <button class="btn-copy ms-2" data-cmd="Stop-Process -Name 'notepad'" aria-label="Copier la commande Stop-Process" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Termine forcement un processus ciblé par son nom ou son PID, sans passer par le Gestionnaire des tâches.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Dépannage</span>
+                  Une application est bloquée et ne répond plus. Le technicien la force à se fermer à distance ou localement via son PID.
+                </td>
+              </tr>
+
+              <!-- ── 3 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">3</span>
+                    <div>
+                      <code class="cmd-code">Get-Service</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Service" aria-label="Copier la commande Get-Service" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche la liste de tous les services Windows avec leur statut (Running, Stopped, Paused) et leur mode de démarrage.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Audit</span>
+                  Vérifier rapidement l'état du service d'impression (Spooler), du pare-feu Windows ou de Windows Update sur un poste client.
+                </td>
+              </tr>
+
+              <!-- ── 4 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">4</span>
+                    <div>
+                      <code class="cmd-code">Start-Service</code>
+                      <button class="btn-copy ms-2" data-cmd="Start-Service -Name 'Spooler'" aria-label="Copier la commande Start-Service" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Démarre un service Windows arrêté, identifié par son nom court (ServiceName) ou son nom affiché.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Exploitation</span>
+                  Les imprimantes ne fonctionnent plus. Le technicien redémarre le service Spooler sans avoir à rouvrir l'interface graphique des services.
+                </td>
+              </tr>
+
+              <!-- ── 5 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">5</span>
+                    <div>
+                      <code class="cmd-code">Stop-Service</code>
+                      <button class="btn-copy ms-2" data-cmd="Stop-Service -Name 'Spooler'" aria-label="Copier la commande Stop-Service" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Arrête proprement un service en cours d'exécution, en attendant la fin des opérations en cours si nécessaire.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Maintenance</span>
+                  Avant d'effectuer une mise à jour d'un logiciel serveur (antivirus, agent de supervision), le technicien arrête le service associé pour éviter les conflits.
+                </td>
+              </tr>
+
+              <!-- ── 6 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">6</span>
+                    <div>
+                      <code class="cmd-code">Restart-Service</code>
+                      <button class="btn-copy ms-2" data-cmd="Restart-Service -Name 'wuauserv'" aria-label="Copier la commande Restart-Service" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Arrête puis redémarre un service en une seule commande, idéal pour appliquer une modification de configuration.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Exploitation</span>
+                  Windows Update ne se lance plus. Le technicien redémarre le service wuauserv (Windows Update) pour débloquer la situation sans reboot du poste.
+                </td>
+              </tr>
+
+              <!-- ── 7 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">7</span>
+                    <div>
+                      <code class="cmd-code">Get-WinEvent</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-WinEvent -LogName System -MaxEvents 50" aria-label="Copier la commande Get-WinEvent" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Interroge les journaux d'événements Windows (System, Application, Security…) avec des filtres puissants sur la date, le niveau ou l'ID d'événement.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Investigation</span>
+                  Suite à une panne, le technicien recherche les erreurs critiques dans le journal Système des 24 dernières heures pour identifier la cause racine.
+                </td>
+              </tr>
+
+              <!-- ── 8 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">8</span>
+                    <div>
+                      <code class="cmd-code">Get-NetIPAddress</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-NetIPAddress" aria-label="Copier la commande Get-NetIPAddress" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche toutes les adresses IP (IPv4 et IPv6) configurées sur les interfaces réseau du poste, avec masque et état.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Réseau</span>
+                  Un poste ne communique plus sur le réseau. Le technicien vérifie si l'adresse IP est bien attribuée (DHCP ou statique) et correctement configurée.
+                </td>
+              </tr>
+
+              <!-- ── 9 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">9</span>
+                    <div>
+                      <code class="cmd-code">Get-NetAdapter</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-NetAdapter" aria-label="Copier la commande Get-NetAdapter" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Liste toutes les cartes réseau physiques et virtuelles avec leur état (Up/Down), la vitesse de liaison et l'adresse MAC.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Réseau</span>
+                  Identifier si la carte réseau Ethernet d'un poste est bien activée et si le câble est correctement branché (état Up/Down visible immédiatement).
+                </td>
+              </tr>
+
+              <!-- ── 10 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">10</span>
+                    <div>
+                      <code class="cmd-code">Test-Connection</code>
+                      <button class="btn-copy ms-2" data-cmd="Test-Connection -ComputerName 8.8.8.8 -Count 4" aria-label="Copier la commande Test-Connection" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Équivalent PowerShell de la commande ping : teste la connectivité ICMP vers une adresse IP ou un nom d'hôte et retourne les délais de réponse.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Réseau</span>
+                  Vérifier la connectivité vers la passerelle, le DNS ou Internet depuis un poste utilisateur pour diagnostiquer une coupure réseau.
+                </td>
+              </tr>
+
+              <!-- ── 11 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">11</span>
+                    <div>
+                      <code class="cmd-code">Test-NetConnection</code>
+                      <button class="btn-copy ms-2" data-cmd="Test-NetConnection -ComputerName 192.168.1.1 -Port 443" aria-label="Copier la commande Test-NetConnection" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Teste la connectivité réseau avancée vers un hôte distant sur un port TCP précis, et trace la route réseau si nécessaire.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité réseau</span>
+                  Vérifier si le port 443 (HTTPS) ou 3389 (RDP) est accessible depuis un poste vers un serveur, pour valider une règle de pare-feu.
+                </td>
+              </tr>
+
+              <!-- ── 12 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">12</span>
+                    <div>
+                      <code class="cmd-code">Get-Disk</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Disk" aria-label="Copier la commande Get-Disk" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche tous les disques physiques présents dans le système avec leur taille, état de santé, style de partition (GPT/MBR) et statut opérationnel.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Stockage</span>
+                  Lors d'un déploiement de poste, vérifier que le disque SSD est bien reconnu et que son statut est « Online » avant de lancer le partitionnement.
+                </td>
+              </tr>
+
+              <!-- ── 13 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">13</span>
+                    <div>
+                      <code class="cmd-code">Get-Volume</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Volume" aria-label="Copier la commande Get-Volume" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Liste tous les volumes (partitions) avec leur lettre de lecteur, système de fichiers, espace total, espace libre et état de santé.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Stockage</span>
+                  Surveiller l'espace disque sur plusieurs postes en scriptant cette commande pour déclencher une alerte lorsque C: est rempli à plus de 90%.
+                </td>
+              </tr>
+
+              <!-- ── 14 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">14</span>
+                    <div>
+                      <code class="cmd-code">Get-LocalUser</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-LocalUser" aria-label="Copier la commande Get-LocalUser" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche tous les comptes utilisateurs locaux du poste avec leur état (activé/désactivé), la date de la dernière connexion et l'appartenance aux groupes.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité</span>
+                  Vérifier si le compte Administrateur local est désactivé conformément à la politique de sécurité de l'entreprise, sur un poste fraîchement déployé.
+                </td>
+              </tr>
+
+              <!-- ── 15 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">15</span>
+                    <div>
+                      <code class="cmd-code">New-LocalUser</code>
+                      <button class="btn-copy ms-2" data-cmd="New-LocalUser -Name 'Stagiaire' -NoPassword" aria-label="Copier la commande New-LocalUser" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Crée un nouveau compte utilisateur local sur le poste Windows, avec définition du mot de passe, de la description et des options de compte.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Administration</span>
+                  Créer un compte local temporaire pour un technicien externe intervenant sur un poste sans accès au domaine, avec un mot de passe expirant à la première connexion.
+                </td>
+              </tr>
+
+              <!-- ── 16 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">16</span>
+                    <div>
+                      <code class="cmd-code">Add-LocalGroupMember</code>
+                      <button class="btn-copy ms-2" data-cmd="Add-LocalGroupMember -Group 'Administrateurs' -Member 'support'" aria-label="Copier la commande Add-LocalGroupMember" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Ajoute un compte utilisateur (local ou domaine) à un groupe local Windows, comme Administrateurs ou Utilisateurs du Bureau à distance.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Administration</span>
+                  Accorder temporairement les droits administrateurs locaux à un utilisateur du domaine pour qu'il puisse installer un logiciel spécifique sur son poste.
+                </td>
+              </tr>
+
+              <!-- ── 17 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">17</span>
+                    <div>
+                      <code class="cmd-code">Get-ComputerInfo</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-ComputerInfo" aria-label="Copier la commande Get-ComputerInfo" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Retourne une fiche technique complète du poste : version de Windows, BIOS, RAM, processeur, domaine, fuseau horaire et bien d'autres informations système.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Inventaire</span>
+                  Renseigner rapidement la fiche d'un poste dans le CMDB de l'entreprise (version OS, RAM, modèle de BIOS) sans accéder physiquement à la machine.
+                </td>
+              </tr>
+
+              <!-- ── 18 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">18</span>
+                    <div>
+                      <code class="cmd-code">Restart-Computer</code>
+                      <button class="btn-copy ms-2" data-cmd="Restart-Computer -Force" aria-label="Copier la commande Restart-Computer" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Redémarre le poste local ou un ordinateur distant immédiatement ou après un délai programmé, avec possibilité de forcer la fermeture des applications ouvertes.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Télégestion</span>
+                  Redémarrer à distance un serveur ou un poste utilisateur après l'application d'un correctif de sécurité, sans avoir à se déplacer ou à utiliser RDP.
+                </td>
+              </tr>
+
+              <!-- ── 19 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">19</span>
+                    <div>
+                      <code class="cmd-code">Get-HotFix</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-HotFix | Sort-Object InstalledOn -Descending" aria-label="Copier la commande Get-HotFix" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Liste tous les correctifs (patches) et mises à jour Windows installés sur le poste, avec leur identifiant KB, la date et l'auteur de l'installation.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité</span>
+                  Vérifier si un correctif de sécurité critique (ex. : KB5034441 pour CVE-2024-xxxx) a bien été appliqué sur un parc de postes après une alerte ANSSI.
+                </td>
+              </tr>
+
+              <!-- ── 20 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">20</span>
+                    <div>
+                      <code class="cmd-code">Set-ExecutionPolicy</code>
+                      <button class="btn-copy ms-2" data-cmd="Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser" aria-label="Copier la commande Set-ExecutionPolicy" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Définit la politique d'exécution des scripts PowerShell (Restricted, AllSigned, RemoteSigned, Unrestricted) au niveau du poste ou de l'utilisateur.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité</span>
+                  Autoriser l'exécution de scripts PowerShell signés pour un déploiement automatisé tout en bloquant les scripts non signés téléchargés d'Internet.
+                </td>
+              </tr>
+
+              <!-- ── 21 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">21</span>
+                    <div>
+                      <code class="cmd-code">Get-ChildItem</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-ChildItem -Path C:\Logs -Recurse -Filter *.log" aria-label="Copier la commande Get-ChildItem" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Liste le contenu d'un dossier (fichiers et sous-dossiers) avec filtrage par extension, recherche récursive et affichage des attributs (taille, date, droits).
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Fichiers</span>
+                  Rechercher tous les fichiers journaux (.log) dans l'arborescence d'un serveur pour identifier ceux dont la taille dépasse un seuil critique.
+                </td>
+              </tr>
+
+              <!-- ── 22 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">22</span>
+                    <div>
+                      <code class="cmd-code">Get-Content</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Content -Path C:\Logs\app.log -Tail 50" aria-label="Copier la commande Get-Content" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Lit et affiche le contenu d'un fichier texte, avec la possibilité de n'afficher que les dernières lignes (Tail) pour surveiller un journal en temps réel.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Supervision</span>
+                  Surveiller en temps réel les 50 dernières lignes d'un fichier de log applicatif pour détecter des erreurs lors du démarrage d'un service critique.
+                </td>
+              </tr>
+
+              <!-- ── 23 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">23</span>
+                    <div>
+                      <code class="cmd-code">Select-String</code>
+                      <button class="btn-copy ms-2" data-cmd="Select-String -Path *.log -Pattern 'ERROR'" aria-label="Copier la commande Select-String" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Recherche un motif (texte ou expression régulière) dans un ou plusieurs fichiers et retourne les lignes correspondantes avec le numéro de ligne. Équivalent de grep sous Linux.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Investigation</span>
+                  Extraire toutes les lignes contenant « ERROR » ou « CRITICAL » dans les journaux applicatifs pour préparer un rapport d'incident sans ouvrir chaque fichier manuellement.
+                </td>
+              </tr>
+
+              <!-- ── 24 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">24</span>
+                    <div>
+                      <code class="cmd-code">Export-Csv</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Process | Export-Csv -Path processus.csv -NoTypeInformation" aria-label="Copier la commande Export-Csv" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Exporte le résultat de n'importe quelle commande PowerShell au format CSV, lisible dans Excel ou tout outil de reporting.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Reporting</span>
+                  Générer un inventaire automatique de tous les logiciels installés (Get-Package) ou des mises à jour manquantes sur un parc, exporté pour le responsable informatique.
+                </td>
+              </tr>
+
+              <!-- ── 25 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">25</span>
+                    <div>
+                      <code class="cmd-code">Invoke-Command</code>
+                      <button class="btn-copy ms-2" data-cmd="Invoke-Command -ComputerName SRV01 -ScriptBlock { Get-Service }" aria-label="Copier la commande Invoke-Command" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Exécute un bloc de commandes PowerShell à distance sur un ou plusieurs ordinateurs via WinRM (PowerShell Remoting), sans session interactive.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Télégestion</span>
+                  Vérifier simultanément l'état du service antivirus sur 50 postes du parc en une seule commande, plutôt que de se connecter un par un en RDP.
+                </td>
+              </tr>
+
+              <!-- ── 26 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">26</span>
+                    <div>
+                      <code class="cmd-code">Enter-PSSession</code>
+                      <button class="btn-copy ms-2" data-cmd="Enter-PSSession -ComputerName SRV01" aria-label="Copier la commande Enter-PSSession" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Ouvre une session PowerShell interactive à distance sur un ordinateur cible (équivalent SSH pour Windows), permettant d'exécuter des commandes comme si on était connecté localement.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Télégestion</span>
+                  Administrer un serveur sans interface graphique (Core) ou depanner un poste distant en mode texte, sans avoir besoin d'ouvrir une session RDP graphique.
+                </td>
+              </tr>
+
+              <!-- ── 27 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">27</span>
+                    <div>
+                      <code class="cmd-code">Get-Acl</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Acl -Path 'C:\Partage'" aria-label="Copier la commande Get-Acl" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche la liste de contrôle d'accès (ACL/NTFS) d'un fichier ou dossier : propriétaire, héritage et liste de toutes les autorisations accordées ou refusées.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité fichiers</span>
+                  Auditer les permissions d'un dossier partagé sensible pour vérifier qu'aucun utilisateur non autorisé n'a un accès en écriture sur les données RH ou financières.
+                </td>
+              </tr>
+
+              <!-- ── 28 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">28</span>
+                    <div>
+                      <code class="cmd-code">Get-NetFirewallRule</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-NetFirewallRule -Enabled True | Select Name,Direction,Action" aria-label="Copier la commande Get-NetFirewallRule" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche toutes les règles du pare-feu Windows (entrantes et sortantes), actives ou non, avec leur direction, action (Allow/Block) et le profil réseau concerné.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité réseau</span>
+                  Vérifier qu'aucune règle n'autorise le trafic entrant sur le port 3389 (RDP) depuis Internet sur les postes exposés, dans le cadre d'un audit de sécurité.
+                </td>
+              </tr>
+
+              <!-- ── 29 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">29</span>
+                    <div>
+                      <code class="cmd-code">New-NetFirewallRule</code>
+                      <button class="btn-copy ms-2" data-cmd="New-NetFirewallRule -DisplayName 'Bloquer Telnet' -Direction Inbound -Protocol TCP -LocalPort 23 -Action Block" aria-label="Copier la commande New-NetFirewallRule" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Crée une nouvelle règle de pare-feu Windows pour autoriser ou bloquer du trafic réseau entrant ou sortant sur un port, un protocole ou une application donnée.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Sécurité réseau</span>
+                  Bloquer immédiatement le port 23 (Telnet) sur tous les postes via un script déployé par GPO, suite à une recommandation de l'ANSSI dans un guide de durcissement.
+                </td>
+              </tr>
+
+              <!-- ── 30 ── -->
+              <tr>
+                <td data-label="Commande" headers="col-cmd">
+                  <div class="cmd-cell">
+                    <span class="row-num" aria-hidden="true">30</span>
+                    <div>
+                      <code class="cmd-code">Get-Help</code>
+                      <button class="btn-copy ms-2" data-cmd="Get-Help Get-Process -Full" aria-label="Copier la commande Get-Help" title="Copier">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Explication" headers="col-expl" class="td-expl">
+                  Affiche la documentation complète d'une commande PowerShell : description, syntaxe, paramètres détaillés et exemples d'utilisation concrets. Le point d'entrée indispensable pour tout technicien.
+                </td>
+                <td data-label="Cas concret" headers="col-case" class="td-case">
+                  <span class="case-tag">Formation</span>
+                  Avant d'utiliser une commande inconnue sur un serveur de production, le technicien consulte l'aide intégrée pour comprendre les paramètres obligatoires et éviter toute erreur critique.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Message aucun résultat -->
+        <div class="no-results" id="noResults" role="status" aria-live="polite">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          Aucune commande ne correspond à votre recherche.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo" aria-label="Pied de page">
+    <p>
+      <strong>PowerShell TSSR 2026</strong> — Référentiel pédagogique ·
+      <span aria-label="MODE 83">MODE 83</span> · Draguignan (Var)
+    </p>
+    <p class="mt-1" style="font-size:1rem;">
+      Toutes les commandes sont fonctionnelles nativement sous Windows&nbsp;10/11 sans prérequis
+      · PowerShell 5.1 minimum · Titre Professionnel TSSR session 2026
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ═══════════════════════════════════════════════════
+       MODE CLAIR / SOMBRE
+    ═══════════════════════════════════════════════════ */
+    const html        = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const iconEl      = themeToggle.querySelector('i');
+
+    const applyTheme = (theme) => {
+      html.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      iconEl.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+      themeToggle.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      localStorage.setItem('ps-theme', theme);
+    };
+
+    // Chargement initial
+    const saved = localStorage.getItem('ps-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* ═══════════════════════════════════════════════════
+       RECHERCHE + MISE EN SURBRILLANCE
+    ═══════════════════════════════════════════════════ */
+    const searchInput  = document.getElementById('searchInput');
+    const tableBody    = document.getElementById('cmdTableBody');
+    const visibleCount = document.getElementById('visibleCount');
+    const noResults    = document.getElementById('noResults');
+    const allRows      = Array.from(tableBody.querySelectorAll('tr'));
+    const totalCount   = allRows.length;
+
+    // Sauvegarde du texte original de chaque cellule
+    allRows.forEach(row => {
+      row.querySelectorAll('td').forEach(td => {
+        td.dataset.original = td.innerHTML;
+      });
+    });
+
+    const highlight = (html, term) => {
+      if (!term) return html;
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return html.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+    };
+
+    const filterTable = () => {
+      const term = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      allRows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        const text  = Array.from(cells).map(td => td.textContent).join(' ').toLowerCase();
+        const match = !term || text.includes(term);
+
+        row.classList.toggle('hidden-row', !match);
+        if (match) {
+          visible++;
+          cells.forEach(td => {
+            td.innerHTML = highlight(td.dataset.original, term);
+          });
+        } else {
+          cells.forEach(td => { td.innerHTML = td.dataset.original; });
+        }
+      });
+
+      visibleCount.textContent = visible;
+      noResults.style.display  = visible === 0 ? 'block' : 'none';
+    };
+
+    searchInput.addEventListener('input', filterTable);
+
+    /* ═══════════════════════════════════════════════════
+       COPIE DANS LE PRESSE-PAPIERS
+    ═══════════════════════════════════════════════════ */
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const cmd = btn.dataset.cmd;
+        try {
+          await navigator.clipboard.writeText(cmd);
+          const icon = btn.querySelector('i');
+          btn.classList.add('copied');
+          btn.setAttribute('aria-label', `Commande copiée : ${cmd}`);
+          icon.className = 'bi bi-clipboard-check';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.setAttribute('aria-label', `Copier la commande ${cmd}`);
+            icon.className = 'bi bi-clipboard';
+          }, 1800);
+        } catch {
+          // Fallback silencieux
+        }
+      });
+    });
+  </script>
+
+  <script>
+/* ═══════════════════════════════════════════════════
+   GESTION DES LIGNES PERSONNALISÉES — TSSR 2026
+═══════════════════════════════════════════════════ */
+
+const USER_ROWS_KEY   = 'ps-tssr-user-rows';
+let   userRowCounter  = 0;
+let   pendingDeleteTr = null;
+
+/* ── Références DOM ── */
+const addForm           = document.getElementById('addRowForm');
+const inputCmd          = document.getElementById('inputCmd');
+const inputExpl         = document.getElementById('inputExpl');
+const inputCas          = document.getElementById('inputCas');
+const addError          = document.getElementById('addError');
+const confirmOverlay    = document.getElementById('confirmOverlay');
+const confirmCmdPreview = document.getElementById('confirmCmdPreview');
+const btnConfirmDelete  = document.getElementById('btnConfirmDelete');
+const btnConfirmCancel  = document.getElementById('btnConfirmCancel');
+
+/* ── Échappement HTML ── */
+const escHtml = (str) => String(str)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
+/* ── Persistance localStorage ── */
+const saveUserRows = () => {
+  const rows = Array.from(
+    tableBody.querySelectorAll('tr.user-row')
+  ).map(tr => ({
+    id:   tr.dataset.rowId,
+    num:  tr.dataset.rowNum,
+    cmd:  tr.querySelector('.user-cmd-text').textContent,
+    expl: tr.querySelector('.user-expl-text').textContent,
+    cas:  tr.querySelector('.user-cas-text').textContent,
+  }));
+  localStorage.setItem(USER_ROWS_KEY, JSON.stringify(rows));
+};
+
+/* ── Mise à jour du compteur visible ── */
+const updateVisibleCount = () => {
+  const n = tableBody.querySelectorAll('tr:not(.hidden-row)').length;
+  document.getElementById('visibleCount').textContent = n;
+};
+
+/* ═══════════════════════════════════════════════════
+   CRÉATION D'UNE LIGNE UTILISATEUR
+═══════════════════════════════════════════════════ */
+const createUserRow = (cmd, expl, cas, rowId, rowNum) => {
+  const tr = document.createElement('tr');
+  tr.classList.add('user-row');
+  tr.dataset.rowId  = rowId;
+  tr.dataset.rowNum = rowNum;
+
+  /* ─ Colonne 1 : Commande ─ */
+  const td1 = document.createElement('td');
+  td1.setAttribute('data-label', 'Commande');
+  td1.setAttribute('headers', 'col-cmd');
+  td1.innerHTML = `
+    <div class="cmd-cell">
+      <span class="row-num" aria-hidden="true">${escHtml(rowNum)}</span>
+      <div>
+        <code class="cmd-code user-cmd-text">${escHtml(cmd)}</code>
+        <span class="badge-perso" title="Commande ajoutée par l'utilisateur">Perso</span>
+        <button class="btn-copy ms-2"
+                data-cmd="${escHtml(cmd)}"
+                aria-label="Copier la commande ${escHtml(cmd)}"
+                title="Copier" type="button">
+          <i class="bi bi-clipboard" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="btn-edit-row" type="button"
+              aria-label="Modifier la commande ${escHtml(cmd)}">
+        <i class="bi bi-pencil-fill" aria-hidden="true"></i> Modifier
+      </button>
+      <button class="btn-delete-row" type="button"
+              aria-label="Supprimer la commande ${escHtml(cmd)}">
+        <i class="bi bi-trash3-fill" aria-hidden="true"></i> Supprimer
+      </button>
+    </div>`;
+
+  /* ─ Colonne 2 : Explication ─ */
+  const td2 = document.createElement('td');
+  td2.setAttribute('data-label', 'Explication');
+  td2.setAttribute('headers', 'col-expl');
+  td2.className = 'td-expl';
+  td2.innerHTML = `<span class="user-expl-text">${escHtml(expl)}</span>`;
+
+  /* ─ Colonne 3 : Cas concret ─ */
+  const td3 = document.createElement('td');
+  td3.setAttribute('data-label', 'Cas concret');
+  td3.setAttribute('headers', 'col-case');
+  td3.className = 'td-case';
+  td3.innerHTML = `<span class="user-cas-text">${escHtml(cas)}</span>`;
+
+  tr.append(td1, td2, td3);
+
+  /* ── dataset.original pour le moteur de recherche existant ── */
+  tr.querySelectorAll('td').forEach(td => {
+    td.dataset.original = td.innerHTML;
+  });
+
+  /* ── Intégration dans le tableau de recherche existant ── */
+  allRows.push(tr);
+
+  /* ── Bouton Copier ── */
+  td1.querySelector('.btn-copy').addEventListener('click', async function () {
+    const currentCmd = tr.querySelector('.user-cmd-text').textContent;
+    try {
+      await navigator.clipboard.writeText(currentCmd);
+      const icon = this.querySelector('i');
+      this.classList.add('copied');
+      this.setAttribute('aria-label', `Commande copiée : ${currentCmd}`);
+      icon.className = 'bi bi-clipboard-check';
+      setTimeout(() => {
+        this.classList.remove('copied');
+        this.setAttribute('aria-label', `Copier la commande ${currentCmd}`);
+        icon.className = 'bi bi-clipboard';
+      }, 1800);
+    } catch { /* silencieux si presse-papiers refusé */ }
+  });
+
+  /* ── Bouton Modifier ── */
+  td1.querySelector('.btn-edit-row').addEventListener('click', () => editRow(tr));
+
+  /* ── Bouton Supprimer ── */
+  td1.querySelector('.btn-delete-row').addEventListener('click', () => openConfirm(tr));
+
+  return tr;
+};
+
+/* ═══════════════════════════════════════════════════
+   AJOUT AU TABLEAU
+═══════════════════════════════════════════════════ */
+const addRowToTable = (cmd, expl, cas, savedId = null, savedNum = null) => {
+  userRowCounter++;
+  const id  = savedId  || `user-${Date.now()}-${userRowCounter}`;
+  const num = savedNum || (allRows.length + 1);
+  const tr  = createUserRow(cmd, expl, cas, id, num);
+  tableBody.appendChild(tr);
+  updateVisibleCount();
+};
+
+/* ═══════════════════════════════════════════════════
+   SOUMISSION DU FORMULAIRE
+═══════════════════════════════════════════════════ */
+addForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const cmd  = inputCmd.value.trim();
+  const expl = inputExpl.value.trim();
+  const cas  = inputCas.value.trim();
+
+  /* Validation — marquer les champs vides */
+  let hasError = false;
+  [[inputCmd, cmd], [inputExpl, expl], [inputCas, cas]].forEach(([el, val]) => {
+    const empty = !val;
+    el.classList.toggle('field-error', empty);
+    if (empty) hasError = true;
+  });
+
+  if (hasError) {
+    addError.hidden = false;
+    (!cmd ? inputCmd : !expl ? inputExpl : inputCas).focus();
+    return;
+  }
+
+  addError.hidden = true;
+  addRowToTable(cmd, expl, cas);
+  saveUserRows();
+
+  /* Réinitialisation du formulaire */
+  inputCmd.value = inputExpl.value = inputCas.value = '';
+  [inputCmd, inputExpl, inputCas].forEach(el => el.classList.remove('field-error'));
+  inputCmd.focus();
+
+  /* Scroll vers la nouvelle ligne */
+  const lastUserRow = tableBody.querySelector('tr.user-row:last-child');
+  if (lastUserRow) {
+    lastUserRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+/* Effacer le message d'erreur à la saisie */
+[inputCmd, inputExpl, inputCas].forEach(el => {
+  el.addEventListener('input', () => {
+    el.classList.remove('field-error');
+    if (inputCmd.value.trim() && inputExpl.value.trim() && inputCas.value.trim()) {
+      addError.hidden = true;
+    }
+  });
+});
+
+/* ═══════════════════════════════════════════════════
+   ÉDITION INLINE
+═══════════════════════════════════════════════════ */
+const editRow = (tr) => {
+  if (tr.classList.contains('editing')) return;
+  tr.classList.add('editing');
+
+  const tds      = tr.querySelectorAll('td');
+  const td1      = tds[0], td2 = tds[1], td3 = tds[2];
+  const cmdEl    = td1.querySelector('.user-cmd-text');
+  const explEl   = td2.querySelector('.user-expl-text');
+  const casEl    = td3.querySelector('.user-cas-text');
+  const editBtn  = td1.querySelector('.btn-edit-row');
+
+  const origCmd  = cmdEl.textContent;
+  const origExpl = explEl.textContent;
+  const origCas  = casEl.textContent;
+
+  /* Créer les champs d'édition */
+  const mkInput = (tag, val, label) => {
+    const el = document.createElement(tag);
+    el.className = 'td-edit-input';
+    el.value = val;
+    el.setAttribute('aria-label', label);
+    if (tag === 'textarea') el.rows = 3;
+    return el;
+  };
+
+  const inCmd  = mkInput('input',    origCmd,  'Modifier la commande PowerShell');
+  const inExpl = mkInput('textarea', origExpl, 'Modifier l\'explication');
+  const inCas  = mkInput('textarea', origCas,  'Modifier le cas concret');
+
+  cmdEl.replaceWith(inCmd);
+  explEl.replaceWith(inExpl);
+  casEl.replaceWith(inCas);
+
+  /* Transformer le bouton en "Valider" */
+  editBtn.innerHTML = '<i class="bi bi-check-lg" aria-hidden="true"></i> Valider';
+  editBtn.className = 'btn-save-row';
+  editBtn.setAttribute('aria-label', 'Valider les modifications');
+
+  inCmd.focus();
+
+  /* Handler unique via onclick (remplace le précédent automatiquement) */
+  editBtn.onclick = () => {
+    const newCmd  = inCmd.value.trim()  || origCmd;
+    const newExpl = inExpl.value.trim() || origExpl;
+    const newCas  = inCas.value.trim()  || origCas;
+
+    /* Reconstruire les éléments texte */
+    const newCmdEl  = document.createElement('code');
+    newCmdEl.className = 'cmd-code user-cmd-text';
+    newCmdEl.textContent = newCmd;
+
+    const newExplEl = document.createElement('span');
+    newExplEl.className = 'user-expl-text';
+    newExplEl.textContent = newExpl;
+
+    const newCasEl  = document.createElement('span');
+    newCasEl.className = 'user-cas-text';
+    newCasEl.textContent = newCas;
+
+    inCmd.replaceWith(newCmdEl);
+    inExpl.replaceWith(newExplEl);
+    inCas.replaceWith(newCasEl);
+
+    /* Mettre à jour le bouton Copier */
+    const copyBtn = td1.querySelector('.btn-copy');
+    if (copyBtn) {
+      copyBtn.dataset.cmd = newCmd;
+      copyBtn.setAttribute('aria-label', `Copier la commande ${newCmd}`);
+    }
+
+    /* Restaurer le bouton Modifier et ré-attacher son handler */
+    editBtn.innerHTML = '<i class="bi bi-pencil-fill" aria-hidden="true"></i> Modifier';
+    editBtn.className = 'btn-edit-row';
+    editBtn.setAttribute('aria-label', `Modifier la commande ${newCmd}`);
+    editBtn.onclick = () => editRow(tr);
+
+    /* Mettre à jour dataset.original pour la recherche */
+    tr.querySelectorAll('td').forEach(td => {
+      td.dataset.original = td.innerHTML;
+    });
+
+    tr.classList.remove('editing');
+    saveUserRows();
+  };
+};
+
+/* ═══════════════════════════════════════════════════
+   MODAL DE CONFIRMATION SUPPRESSION
+═══════════════════════════════════════════════════ */
+const openConfirm = (tr) => {
+  pendingDeleteTr = tr;
+  confirmCmdPreview.textContent = tr.querySelector('.user-cmd-text').textContent;
+  confirmOverlay.hidden = false;
+  btnConfirmDelete.focus();
+  document.addEventListener('keydown', handleConfirmKey);
+};
+
+const closeConfirm = () => {
+  confirmOverlay.hidden = true;
+  pendingDeleteTr = null;
+  document.removeEventListener('keydown', handleConfirmKey);
+};
+
+const handleConfirmKey = (e) => {
+  if (e.key === 'Escape') closeConfirm();
+};
+
+btnConfirmCancel.addEventListener('click', closeConfirm);
+
+btnConfirmDelete.addEventListener('click', () => {
+  if (!pendingDeleteTr) return;
+
+  /* Retirer de allRows (tableau de recherche existant) */
+  const idx = allRows.indexOf(pendingDeleteTr);
+  if (idx > -1) allRows.splice(idx, 1);
+
+  pendingDeleteTr.remove();
+  updateVisibleCount();
+  saveUserRows();
+  closeConfirm();
+});
+
+/* Fermer le modal en cliquant sur le fond */
+confirmOverlay.addEventListener('click', (e) => {
+  if (e.target === confirmOverlay) closeConfirm();
+});
+
+/* ═══════════════════════════════════════════════════
+   CHARGEMENT INITIAL DEPUIS LOCALSTORAGE
+═══════════════════════════════════════════════════ */
+(function loadSavedRows() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(USER_ROWS_KEY) || '[]');
+    saved.forEach(r => addRowToTable(r.cmd, r.expl, r.cas, r.id, r.num));
+  } catch { /* Données corrompues : ignorer */ }
+})();
+</script>
+
+
+<script>
+/* ═══════════════════════════════════════════════════
+   BOUTON RETOUR HAUT DE PAGE — ASCENSEUR + SONS
+═══════════════════════════════════════════════════ */
+(function () {
+
+  /* ── Création du bouton ── */
+  const btn = document.createElement('button');
+  btn.id = 'backToTop';
+  btn.setAttribute('aria-label', 'Retourner en haut de la page');
+  btn.setAttribute('title', 'Haut de page');
+  btn.setAttribute('type', 'button');
+  btn.innerHTML = `
+    <svg class="btt-ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <circle cx="18" cy="18" r="15.5" />
+    </svg>
+    <span class="btt-arrow" aria-hidden="true">
+      <i class="bi bi-chevron-up"></i>
+    </span>`;
+  document.body.appendChild(btn);
+
+  /* ── Anneau de progression ── */
+  const ringCircle   = btn.querySelector('circle');
+  const CIRCUMFERENCE = 2 * Math.PI * 15.5; // ≈ 97.4
+
+  const updateRing = () => {
+    const scrollTop    = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll    = document.documentElement.scrollHeight - window.innerHeight;
+    const pct          = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
+    const dash         = pct * CIRCUMFERENCE;
+    ringCircle.style.strokeDasharray = `${dash} ${CIRCUMFERENCE}`;
+  };
+
+  /* ── Affichage / masquage selon le scroll ── */
+  const onScroll = () => {
+    const scrolled = window.scrollY > 300;
+    btn.classList.toggle('btt-visible', scrolled);
+    updateRing();
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ══════════════════════════════════════════════
+     SONS — Web Audio API (aucun fichier externe)
+  ══════════════════════════════════════════════ */
+  let audioCtx = null;
+
+  const getCtx = () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  };
+
+  /* Utilitaire : jouer une note avec enveloppe */
+  const playNote = (ctx, freq, startTime, duration, gainPeak, type = 'sine') => {
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type      = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(gainPeak, startTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  };
+
+  /* 🔔 Son DÉPART — "bouton d'ascenseur enfoncé"
+     Deux tons graves courts, comme un click électronique */
+  const playDeparture = () => {
+    try {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      /* Click mécanique grave */
+      playNote(ctx, 280, now,        0.18, 0.55, 'square');
+      playNote(ctx, 560, now + 0.01, 0.12, 0.30, 'sine');
+      /* Résonance légère */
+      playNote(ctx, 420, now + 0.10, 0.30, 0.18, 'sine');
+    } catch (_) {}
+  };
+
+  /* 🔔 Son ARRIVÉE — "ding" classique d'ascenseur (deux notes harmoniques) */
+  const playArrival = () => {
+    try {
+      const ctx = getCtx();
+      const now = ctx.currentTime;
+      /* Première note : Ré5 */
+      playNote(ctx, 587, now,        0.70, 0.55, 'sine');
+      /* Harmonique douce */
+      playNote(ctx, 880, now,        0.45, 0.20, 'sine');
+      /* Seconde note décalée : Sol5 — accord parfait */
+      playNote(ctx, 784, now + 0.28, 0.80, 0.60, 'sine');
+      playNote(ctx, 1175,now + 0.28, 0.55, 0.18, 'sine');
+    } catch (_) {}
+  };
+
+  /* ══════════════════════════════════════════════
+     ANIMATION ASCENSEUR — défilement rapide custom
+  ══════════════════════════════════════════════ */
+  let isScrolling = false;
+
+  const scrollToTop = () => {
+    if (isScrolling) return;
+    isScrolling = true;
+
+    playDeparture();
+
+    const startY    = window.scrollY;
+    const duration  = Math.min(Math.max(startY * 0.35, 350), 750); // ms — rapide
+    const startTime = performance.now();
+
+    /* Easing : accélération puis décélération brutale (ascenseur express) */
+    const easeInOutQuart = (t) =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased    = easeInOutQuart(progress);
+
+      window.scrollTo(0, startY * (1 - eased));
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        /* Arrivée exacte en haut */
+        window.scrollTo(0, 0);
+        isScrolling = false;
+
+        /* Son + flash d'arrivée */
+        playArrival();
+        btn.classList.add('btt-arrived');
+        setTimeout(() => btn.classList.remove('btt-arrived'), 600);
+
+        /* Focus en haut pour accessibilité clavier */
+        const firstFocusable = document.querySelector(
+          'a[href], button, [tabindex="0"], h1'
+        );
+        if (firstFocusable) firstFocusable.focus({ preventScroll: true });
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  btn.addEventListener('click', scrollToTop);
+
+  /* Accessibilité — déclenchement clavier (Entrée / Espace) */
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      scrollToTop();
+    }
+  });
+
+  /* Init */
+  onScroll();
+
+})();
+</script>
+
+</body>
+</html>
